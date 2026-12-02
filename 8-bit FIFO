@@ -1,0 +1,27 @@
+module fifo(clk,rst,w_en,r_en,data_in,data_out,full,empty);
+  input clk,rst,w_en,r_en;
+  input [7:0] data_in;
+  output reg [7:0] data_out;
+  output full,empty;
+  reg [2:0] w_pointer=0,r_pointer=0;
+  reg [7:0] mem [0:7];
+  integer i;
+  always@(posedge clk,posedge rst)
+  begin
+  if(rst)
+    for(i=0;i<8;i=i+1)
+      mem[i] <=0;
+  else if(w_en && full==0)
+    begin
+      mem[w_pointer]<=data_in;
+      w_pointer<=w_pointer+1'b1;
+    end
+  else if(r_en && empty==0)
+    begin
+      data_out<=mem[r_pointer];
+      r_pointer<=r_pointer+1'b1;
+    end
+  end
+  assign full=(w_pointer+ 1'b1)==r_pointer ?1'b1 : 1'b0;
+  assign empty=(w_pointer==r_pointer) ? 1'b1 : 1'b0;
+  endmodule
