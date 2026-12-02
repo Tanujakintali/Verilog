@@ -1,0 +1,64 @@
+module wending_m(clk,rst,in,p,r);
+  input clk,rst;
+  input [1:0]in;
+  output reg p,r;
+  parameter s0=2'b00,s1=2'b01,s2=2'b10;
+  reg [1:0]ps,ns;
+  always@(posedge clk,posedge rst)
+    begin
+      if(rst)
+        ps<=s0;
+      else
+        ps<=ns;
+    end
+  always@(ps,in)
+    begin
+      case(ps)
+        s0:
+          begin
+            case(in)
+              2'b01:
+                begin
+                  ns<=s1;
+                  p=0;r=0;
+                end
+              2'b10:
+                begin
+                  ns<=s2;
+                  p=0;r=0;
+                end
+            endcase
+          end
+        s1:
+          begin
+            case(in)
+              2'b01:
+                begin
+                  ns<=s2;
+                  p=0;r=0;
+                end
+              2'b10:
+                begin
+                  ns<=s0;
+                  p=1;r=0;
+                end
+            endcase
+          end
+        s2:
+          begin
+            case(in)
+              2'b01:
+                begin
+                   ns<=s0;
+                  p=1;r=0;
+                end
+              2'b10:
+                begin
+                  ns<=s0;
+                  p=1;r=1;
+                end
+            endcase
+          end
+      endcase
+    end
+endmodule
