@@ -1,0 +1,67 @@
+module adder(clk,rst,a,b,sum,carry);
+  input clk,rst,a,b;
+  output reg sum,carry;
+  parameter carry0=1'b0,carry1=1'b1;
+  reg state;
+  always@(posedge clk,posedge rst)
+    begin
+      if(rst)
+        state<=carry0;
+      else
+        begin
+          case(state)
+            carry0:
+              begin
+                case({a,b})
+                  2'b00:
+                    begin
+                      sum<=1'b0;
+                      state<=carry0;
+                    end
+                  2'b01:
+                    begin
+                      sum<=1'b1;
+                      state<=carry0;
+                    end
+                  2'b10:
+                    begin
+                      sum<=1'b1;
+                      state<=carry0;
+                    end
+                  2'b11:
+                    begin
+                      sum<=1'b0;
+                      state<=carry1;
+                    end
+                endcase
+              end
+            carry1:
+              begin
+                case({a,b})
+                   2'b00:
+                    begin
+                      sum<=1'b1;
+                      state<=carry0;
+                    end
+                  2'b01:
+                    begin
+                      sum<=1'b0;
+                      state<=carry1;
+                    end
+                  2'b10:
+                    begin
+                      sum<=1'b0;
+                      state<=carry1;
+                    end
+                  2'b11:
+                    begin
+                      sum<=1'b1;
+                      state<=carry1;
+                    end
+                endcase
+              end
+          endcase
+        end
+    end
+  assign carry=state;
+endmodule
