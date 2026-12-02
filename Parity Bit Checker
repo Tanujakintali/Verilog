@@ -1,0 +1,43 @@
+module parity_check(clk,in,z);
+  input clk,in;
+  output reg z;
+  reg state;
+  parameter even=1'b0,odd=1'b1;
+  //general procedure
+  always@(posedge clk)
+    begin
+      case(state)
+        even:
+          begin
+            state=in?odd:even;
+            z=in?1:0;
+          end
+        odd:
+          begin
+            state=in?even:odd;
+            z=in?0:1;
+          end
+        default:begin
+          state<=even;
+          z<=1'b0;
+        end
+      endcase
+    end
+ //Moore model
+ /* always@(state)
+    begin
+      case(state)
+        even:z=1'b0;
+        odd:z=1'b1;
+        default:z=1'b0;
+      endcase
+    end*/
+  //mealy model
+ /* always@(state,in)
+    begin
+      if(state==even && in=1'b1)
+        z=1'b0;
+      else 
+        z=1'b1;
+    end*/
+endmodule
